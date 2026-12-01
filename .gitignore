@@ -52,8 +52,12 @@ rsconnect/
 # Input data — not redistributed (see README, "Obtaining the data")
 data/
 
-# Rendered notebook output (rebuilt by knitting scripts/RPI Manuscript.Rmd)
-scripts/*.html
+# Rendered notebook output: the knitted HTML is committed so the Numbers section
+# can be checked against the manuscript without the input data. Its supporting
+# directories are rebuilt by knitting scripts/RPI Manuscript.Rmd.
 scripts/*_files/
-RPI-Manuscript.html
 RPI-Manuscript_files/
+
+# Local backup of superseded draft figures (kept out of the repository; the last
+# version that carried it is commit bd7eaa3)
+RPI_plots_drafts_backup_*/

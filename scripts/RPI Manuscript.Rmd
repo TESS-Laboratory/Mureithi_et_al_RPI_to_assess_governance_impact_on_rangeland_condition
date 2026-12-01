@@ -2450,8 +2450,6 @@ Pixel.Retention.Table <- bind_rows(
 
 Pixel.Retention.Table
 
-# Pixels the product gives an RPI value for but no R² value, so quality control cannot judge them
-
 # Check: the same counts are obtained from the paired RPI and R² values
 stopifnot(
   all((Pixel.Retention.Table$Pixels_Before - Pixel.Retention.Table$Pixels_Without_RSQ)[1:7] == as.integer(table(factor(RSQ.Pixel.Values$Area, levels = names(zone_colours))))),
@@ -3322,9 +3320,14 @@ count_gaps <- function(zone, name) {
          Percent = 100 * mean(no_rpi), No_RPI_or_GPP = sum(no_rpi & no_gpp))
 }
 
+Tsavo.Gap.Table <- bind_rows(count_gaps(TsavoWest, "Tsavo West NP"),
+                             count_gaps(TsavoEast, "Tsavo East NP"))
+
 # Check: Pixels minus No_RPI is the zone's "Pixels before filtering" in Table S3
-knitr::kable(bind_rows(count_gaps(TsavoWest, "Tsavo West NP"),
-                       count_gaps(TsavoEast, "Tsavo East NP")), digits = 1)
+stopifnot(all(Tsavo.Gap.Table$Pixels - Tsavo.Gap.Table$No_RPI ==
+                Pixel.Retention.Table$Pixels_Before[match(Tsavo.Gap.Table$Area, Pixel.Retention.Table$Area)]))
+
+knitr::kable(Tsavo.Gap.Table, digits = 1)
 ```
 
 ```{r}
@@ -3467,8 +3470,8 @@ Threshold.Sensitivity.Flex <- Threshold.Sensitivity.Table %>%
 save_as_docx(Threshold.Sensitivity.Flex, path = here::here("plots", "Table_S4_threshold_sensitivity.docx"))
 ```
 
-```{r}
-# Full record of the R session used for this run 
+## Full record of the R session
 
+```{r}
 sessionInfo()
 ```
