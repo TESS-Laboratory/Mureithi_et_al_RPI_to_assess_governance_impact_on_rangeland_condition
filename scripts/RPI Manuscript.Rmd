@@ -276,8 +276,8 @@ stopifnot(nlyr(RPI) == 23, nlyr(Actual.GPP) == 23, nlyr(Potential.GPP) == 23)
 
 # These are imported here, before any zone is processed, so that the R² quality-control filter can be applied once, straight after each zone is cropped. Every later step (yearly zone means, Theil-Sen slopes, figures and tables) then uses the same retained pixels.
 
-# The record ships temporal performance layers for three approaches: RPI v1 (Lomax et al. 2025), RPI v2 (the product used here) and RESTREND. We read the v2 layers, which belong to the product analysed in this study.
-Temporal.Performance <- rast(file.path(dir_rpi, "temporal_performance_v2.tif"))
+# The record ships temporal performance layers for three approaches: RPI v1 (Lomax et al. 2025), RPI v2 (the product used here) and RESTREND. For RPI v2 it ships two rasters. "temporal_performance_v2_crop.tif" is restricted to the spatial extent and time period shared with the v1 product, so that the two can be compared on the same pixels; it leaves 409,611 of the product's pixels without a performance value, including 400 of the 1,241 in Amboseli National Park. "temporal_performance_v2_full.tif" covers the full extent and period of the v2 product. We read the full version, because this study assesses the v2 product in its own right rather than comparing it with v1, and a pixel that was never tested cannot be judged.
+Temporal.Performance <- rast(file.path(dir_rpi, "temporal_performance_v2_full.tif"))
 
 ## Extract R² layer
 RSQ.Layer <- Temporal.Performance[["rsq"]]
