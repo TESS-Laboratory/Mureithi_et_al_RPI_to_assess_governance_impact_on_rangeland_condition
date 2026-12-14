@@ -566,7 +566,7 @@ Amboseli.RPI.Crop.Unfiltered <- mask(crop(RPI, Amboseli, snap = "out"), Amboseli
 # Averaging across years for visualization (all pixels in the zone, before quality control)
 Amboseli.RPI.Mean <- mean(Amboseli.RPI.Crop.Unfiltered, na.rm = TRUE)
 
-# Quality control: crop the R² layer to the same cells (same grid, so no resampling) and drop pixels with R² < 0.1. A pixel whose R² is missing cannot be judged, so it is dropped as well (maskvalues = c(FALSE, NA)); the product leaves R² missing for some pixels that do carry RPI values.
+# Quality control: crop the R² layer to the same cells (same grid, so no resampling) and drop pixels with R² < 0.1. A pixel whose R² is missing could not be judged and would be dropped as well (maskvalues = c(FALSE, NA)), but the full-extent performance raster covers the whole product, so no pixel is in that position; this is asserted where Table S3 is built.
 RSQ.Amboseli <- crop(RSQ.Layer, Amboseli.RPI.Crop.Unfiltered)
 stopifnot(compareGeom(RSQ.Amboseli, Amboseli.RPI.Crop.Unfiltered))
 Amboseli.RPI.Crop <- mask(Amboseli.RPI.Crop.Unfiltered, RSQ.Amboseli >= RSQ.Threshold.1, maskvalues = c(FALSE, NA))
@@ -594,7 +594,7 @@ TsavoEast.RPI.Crop.Unfiltered <- mask(crop(RPI, TsavoEast, snap = "out"), TsavoE
 # Averaging across years for visualization (all pixels in the zone, before quality control)
 TsavoEast.RPI.Mean <- mean(TsavoEast.RPI.Crop.Unfiltered, na.rm = TRUE)
 
-# Quality control: crop the R² layer to the same cells (same grid, so no resampling) and drop pixels with R² < 0.1. A pixel whose R² is missing cannot be judged, so it is dropped as well (maskvalues = c(FALSE, NA)); the product leaves R² missing for some pixels that do carry RPI values.
+# Quality control: crop the R² layer to the same cells (same grid, so no resampling) and drop pixels with R² < 0.1. A pixel whose R² is missing could not be judged and would be dropped as well (maskvalues = c(FALSE, NA)), but the full-extent performance raster covers the whole product, so no pixel is in that position; this is asserted where Table S3 is built.
 RSQ.TsavoEast <- crop(RSQ.Layer, TsavoEast.RPI.Crop.Unfiltered)
 stopifnot(compareGeom(RSQ.TsavoEast, TsavoEast.RPI.Crop.Unfiltered))
 TsavoEast.RPI.Crop <- mask(TsavoEast.RPI.Crop.Unfiltered, RSQ.TsavoEast >= RSQ.Threshold.1, maskvalues = c(FALSE, NA))
@@ -622,7 +622,7 @@ TsavoWest.RPI.Crop.Unfiltered <- mask(crop(RPI, TsavoWest, snap = "out"), TsavoW
 # Averaging across years for visualization (all pixels in the zone, before quality control)
 TsavoWest.RPI.Mean <- mean(TsavoWest.RPI.Crop.Unfiltered, na.rm = TRUE)
 
-# Quality control: crop the R² layer to the same cells (same grid, so no resampling) and drop pixels with R² < 0.1. A pixel whose R² is missing cannot be judged, so it is dropped as well (maskvalues = c(FALSE, NA)); the product leaves R² missing for some pixels that do carry RPI values.
+# Quality control: crop the R² layer to the same cells (same grid, so no resampling) and drop pixels with R² < 0.1. A pixel whose R² is missing could not be judged and would be dropped as well (maskvalues = c(FALSE, NA)), but the full-extent performance raster covers the whole product, so no pixel is in that position; this is asserted where Table S3 is built.
 RSQ.TsavoWest <- crop(RSQ.Layer, TsavoWest.RPI.Crop.Unfiltered)
 stopifnot(compareGeom(RSQ.TsavoWest, TsavoWest.RPI.Crop.Unfiltered))
 TsavoWest.RPI.Crop <- mask(TsavoWest.RPI.Crop.Unfiltered, RSQ.TsavoWest >= RSQ.Threshold.1, maskvalues = c(FALSE, NA))
@@ -650,7 +650,7 @@ AET.Conservancies.RPI.Crop.Unfiltered <- mask(crop(RPI, AET.Conservancies, snap 
 # Averaging across years for visualization (all pixels in the zone, before quality control)
 AET.Conservancies.RPI.Mean <- mean(AET.Conservancies.RPI.Crop.Unfiltered, na.rm = TRUE)
 
-# Quality control: crop the R² layer to the same cells (same grid, so no resampling) and drop pixels with R² < 0.1. A pixel whose R² is missing cannot be judged, so it is dropped as well (maskvalues = c(FALSE, NA)); the product leaves R² missing for some pixels that do carry RPI values.
+# Quality control: crop the R² layer to the same cells (same grid, so no resampling) and drop pixels with R² < 0.1. A pixel whose R² is missing could not be judged and would be dropped as well (maskvalues = c(FALSE, NA)), but the full-extent performance raster covers the whole product, so no pixel is in that position; this is asserted where Table S3 is built.
 RSQ.AET.Conservancies <- crop(RSQ.Layer, AET.Conservancies.RPI.Crop.Unfiltered)
 stopifnot(compareGeom(RSQ.AET.Conservancies, AET.Conservancies.RPI.Crop.Unfiltered))
 AET.Conservancies.RPI.Crop <- mask(AET.Conservancies.RPI.Crop.Unfiltered, RSQ.AET.Conservancies >= RSQ.Threshold.1, maskvalues = c(FALSE, NA))
@@ -678,7 +678,7 @@ AET.Buffers.RPI.Crop.Unfiltered <- mask(crop(RPI, AET.Buffers, snap = "out"), AE
 # Averaging across years for visualization (all pixels in the zone, before quality control)
 AET.Buffers.RPI.Mean <- mean(AET.Buffers.RPI.Crop.Unfiltered, na.rm = TRUE)
 
-# Quality control: crop the R² layer to the same cells (same grid, so no resampling) and drop pixels with R² < 0.1. A pixel whose R² is missing cannot be judged, so it is dropped as well (maskvalues = c(FALSE, NA)); the product leaves R² missing for some pixels that do carry RPI values.
+# Quality control: crop the R² layer to the same cells (same grid, so no resampling) and drop pixels with R² < 0.1. A pixel whose R² is missing could not be judged and would be dropped as well (maskvalues = c(FALSE, NA)), but the full-extent performance raster covers the whole product, so no pixel is in that position; this is asserted where Table S3 is built.
 RSQ.AET.Buffers <- crop(RSQ.Layer, AET.Buffers.RPI.Crop.Unfiltered)
 stopifnot(compareGeom(RSQ.AET.Buffers, AET.Buffers.RPI.Crop.Unfiltered))
 AET.Buffers.RPI.Crop <- mask(AET.Buffers.RPI.Crop.Unfiltered, RSQ.AET.Buffers >= RSQ.Threshold.1, maskvalues = c(FALSE, NA))
@@ -707,7 +707,7 @@ Tsavo.Ranches.RPI.Crop.Unfiltered <- mask(crop(RPI, Tsavo.Ranches, snap = "out")
 # Averaging across years for visualization (all pixels in the zone, before quality control)
 Tsavo.Ranches.RPI.Mean <- mean(Tsavo.Ranches.RPI.Crop.Unfiltered, na.rm = TRUE)
 
-# Quality control: crop the R² layer to the same cells (same grid, so no resampling) and drop pixels with R² < 0.1. A pixel whose R² is missing cannot be judged, so it is dropped as well (maskvalues = c(FALSE, NA)); the product leaves R² missing for some pixels that do carry RPI values.
+# Quality control: crop the R² layer to the same cells (same grid, so no resampling) and drop pixels with R² < 0.1. A pixel whose R² is missing could not be judged and would be dropped as well (maskvalues = c(FALSE, NA)), but the full-extent performance raster covers the whole product, so no pixel is in that position; this is asserted where Table S3 is built.
 RSQ.Tsavo.Ranches <- crop(RSQ.Layer, Tsavo.Ranches.RPI.Crop.Unfiltered)
 stopifnot(compareGeom(RSQ.Tsavo.Ranches, Tsavo.Ranches.RPI.Crop.Unfiltered))
 Tsavo.Ranches.RPI.Crop <- mask(Tsavo.Ranches.RPI.Crop.Unfiltered, RSQ.Tsavo.Ranches >= RSQ.Threshold.1, maskvalues = c(FALSE, NA))
@@ -735,7 +735,7 @@ Tsavo.SettledAreas.RPI.Crop.Unfiltered <- mask(crop(RPI, Tsavo.SettledAreas, sna
 # Averaging across years for visualization (all pixels in the zone, before quality control)
 Tsavo.SettledAreas.RPI.Mean <- mean(Tsavo.SettledAreas.RPI.Crop.Unfiltered, na.rm = TRUE)
 
-# Quality control: crop the R² layer to the same cells (same grid, so no resampling) and drop pixels with R² < 0.1. A pixel whose R² is missing cannot be judged, so it is dropped as well (maskvalues = c(FALSE, NA)); the product leaves R² missing for some pixels that do carry RPI values.
+# Quality control: crop the R² layer to the same cells (same grid, so no resampling) and drop pixels with R² < 0.1. A pixel whose R² is missing could not be judged and would be dropped as well (maskvalues = c(FALSE, NA)), but the full-extent performance raster covers the whole product, so no pixel is in that position; this is asserted where Table S3 is built.
 RSQ.Tsavo.SettledAreas <- crop(RSQ.Layer, Tsavo.SettledAreas.RPI.Crop.Unfiltered)
 stopifnot(compareGeom(RSQ.Tsavo.SettledAreas, Tsavo.SettledAreas.RPI.Crop.Unfiltered))
 Tsavo.SettledAreas.RPI.Crop <- mask(Tsavo.SettledAreas.RPI.Crop.Unfiltered, RSQ.Tsavo.SettledAreas >= RSQ.Threshold.1, maskvalues = c(FALSE, NA))
@@ -2397,7 +2397,7 @@ Zone.Pixel.Slopes <- bind_rows(
 # Number of pixels with a value in a raster
 count_pixels <- function(r) sum(!is.na(values(r)))
 
-# Number of pixels that the quality control can judge: the product gives both a mean RPI and an R² for them. A few pixels carry an RPI value but no R² value, and they are counted here, and reported below, as pixels the filter removes.
+# Number of pixels the quality control can judge: the product gives both a mean RPI and an R² for them. Used below to assert that this is every pixel the product covers.
 count_assessable <- function(mean_rpi, rsq) sum(!is.na(values(mean_rpi)) & !is.na(values(rsq)))
 
 Pixel.Retention.Table <- tibble(
@@ -2422,9 +2422,9 @@ Pixel.Retention.Table <- tibble(
   )
 )
 
-# Pixels the product covers but leaves without an R² value: quality control cannot judge them, so they are removed with the pixels that fail the threshold
-Pixel.Retention.Table <- Pixel.Retention.Table %>%
-  mutate(Pixels_Without_RSQ = Pixels_Before - c(
+# Check: every pixel the product covers also has an R², so quality control can judge all of them. This holds for the full-extent performance raster (temporal_performance_v2_full.tif) and is asserted rather than assumed, because the cropped raster shipped in earlier versions of the Zenodo record left 409,611 pixels without one.
+stopifnot(
+  Pixel.Retention.Table$Pixels_Before == c(
     count_assessable(Amboseli.RPI.Mean, RSQ.Amboseli),
     count_assessable(AET.Conservancies.RPI.Mean, RSQ.AET.Conservancies),
     count_assessable(AET.Buffers.RPI.Mean, RSQ.AET.Buffers),
@@ -2432,16 +2432,17 @@ Pixel.Retention.Table <- Pixel.Retention.Table %>%
     count_assessable(TsavoWest.RPI.Mean, RSQ.TsavoWest),
     count_assessable(Tsavo.Ranches.RPI.Mean, RSQ.Tsavo.Ranches),
     count_assessable(Tsavo.SettledAreas.RPI.Mean, RSQ.Tsavo.SettledAreas)
-  ), .after = Pixels_Before)
+  )
+)
 
 # Totals for the six focal governance zones (Tsavo Settled Areas are shown for context only) and for all seven zones
 Pixel.Retention.Table <- bind_rows(
   Pixel.Retention.Table,
   Pixel.Retention.Table %>%
     filter(Area != "Tsavo Settled Areas") %>%
-    summarise(Area = "Six focal zones combined", Pixels_Before = sum(Pixels_Before), Pixels_Without_RSQ = sum(Pixels_Without_RSQ), Pixels_After = sum(Pixels_After)),
+    summarise(Area = "Six focal zones combined", Pixels_Before = sum(Pixels_Before), Pixels_After = sum(Pixels_After)),
   Pixel.Retention.Table %>%
-    summarise(Area = "All seven zones combined", Pixels_Before = sum(Pixels_Before), Pixels_Without_RSQ = sum(Pixels_Without_RSQ), Pixels_After = sum(Pixels_After))
+    summarise(Area = "All seven zones combined", Pixels_Before = sum(Pixels_Before), Pixels_After = sum(Pixels_After))
 ) %>%
   mutate(
     Pixels_Removed = Pixels_Before - Pixels_After,
@@ -2452,7 +2453,7 @@ Pixel.Retention.Table
 
 # Check: the same counts are obtained from the paired RPI and R² values
 stopifnot(
-  all((Pixel.Retention.Table$Pixels_Before - Pixel.Retention.Table$Pixels_Without_RSQ)[1:7] == as.integer(table(factor(RSQ.Pixel.Values$Area, levels = names(zone_colours))))),
+  all(Pixel.Retention.Table$Pixels_Before[1:7] == as.integer(table(factor(RSQ.Pixel.Values$Area, levels = names(zone_colours))))),
   all(Pixel.Retention.Table$Pixels_After[1:7] == as.integer(table(factor(RPI.Pixel.Means$Area, levels = names(zone_colours)))))
 )
 
@@ -2461,7 +2462,6 @@ Pixel.Retention.Flex <- Pixel.Retention.Table %>%
   rename(
     `Governance zone` = Area,
     `Pixels before filtering` = Pixels_Before,
-    `Pixels without an R² value` = Pixels_Without_RSQ,
     `Pixels retained (R² ≥ 0.1)` = Pixels_After,
     `Pixels removed` = Pixels_Removed,
     `% retained` = Percent_Retained
@@ -3182,7 +3182,7 @@ knitr::kable(Zone.Overlaps.Before)
 ```
 
 ```{r}
-## Model performance across Kenya (Methods "Model validation and quality control"; Figures S2 and S3)
+## Model performance across Kenya (Methods "Model performance and quality control"; Figures S2 and S3)
 
 # Summary of the three performance layers over every RPI v2 pixel inside Kenya's national boundary. (The RPI v2 product only has values for rangeland pixels, so these are the rangeland pixels of Kenya.)
 Kenya.Performance.Summary <- as.data.frame(Temporal.Performance.Kenya, na.rm = TRUE) %>%

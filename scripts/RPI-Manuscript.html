@@ -1011,7 +1011,7 @@ Amboseli.RPI.Crop.Unfiltered &lt;- mask(crop(RPI, Amboseli, snap = &quot;out&quo
 # Averaging across years for visualization (all pixels in the zone, before quality control)
 Amboseli.RPI.Mean &lt;- mean(Amboseli.RPI.Crop.Unfiltered, na.rm = TRUE)
 
-# Quality control: crop the R² layer to the same cells (same grid, so no resampling) and drop pixels with R² &lt; 0.1. A pixel whose R² is missing cannot be judged, so it is dropped as well (maskvalues = c(FALSE, NA)); the product leaves R² missing for some pixels that do carry RPI values.
+# Quality control: crop the R² layer to the same cells (same grid, so no resampling) and drop pixels with R² &lt; 0.1. A pixel whose R² is missing could not be judged and would be dropped as well (maskvalues = c(FALSE, NA)), but the full-extent performance raster covers the whole product, so no pixel is in that position; this is asserted where Table S3 is built.
 RSQ.Amboseli &lt;- crop(RSQ.Layer, Amboseli.RPI.Crop.Unfiltered)
 stopifnot(compareGeom(RSQ.Amboseli, Amboseli.RPI.Crop.Unfiltered))
 Amboseli.RPI.Crop &lt;- mask(Amboseli.RPI.Crop.Unfiltered, RSQ.Amboseli &gt;= RSQ.Threshold.1, maskvalues = c(FALSE, NA))
@@ -1037,7 +1037,7 @@ TsavoEast.RPI.Crop.Unfiltered &lt;- mask(crop(RPI, TsavoEast, snap = &quot;out&q
 # Averaging across years for visualization (all pixels in the zone, before quality control)
 TsavoEast.RPI.Mean &lt;- mean(TsavoEast.RPI.Crop.Unfiltered, na.rm = TRUE)
 
-# Quality control: crop the R² layer to the same cells (same grid, so no resampling) and drop pixels with R² &lt; 0.1. A pixel whose R² is missing cannot be judged, so it is dropped as well (maskvalues = c(FALSE, NA)); the product leaves R² missing for some pixels that do carry RPI values.
+# Quality control: crop the R² layer to the same cells (same grid, so no resampling) and drop pixels with R² &lt; 0.1. A pixel whose R² is missing could not be judged and would be dropped as well (maskvalues = c(FALSE, NA)), but the full-extent performance raster covers the whole product, so no pixel is in that position; this is asserted where Table S3 is built.
 RSQ.TsavoEast &lt;- crop(RSQ.Layer, TsavoEast.RPI.Crop.Unfiltered)
 stopifnot(compareGeom(RSQ.TsavoEast, TsavoEast.RPI.Crop.Unfiltered))
 TsavoEast.RPI.Crop &lt;- mask(TsavoEast.RPI.Crop.Unfiltered, RSQ.TsavoEast &gt;= RSQ.Threshold.1, maskvalues = c(FALSE, NA))
@@ -1063,7 +1063,7 @@ TsavoWest.RPI.Crop.Unfiltered &lt;- mask(crop(RPI, TsavoWest, snap = &quot;out&q
 # Averaging across years for visualization (all pixels in the zone, before quality control)
 TsavoWest.RPI.Mean &lt;- mean(TsavoWest.RPI.Crop.Unfiltered, na.rm = TRUE)
 
-# Quality control: crop the R² layer to the same cells (same grid, so no resampling) and drop pixels with R² &lt; 0.1. A pixel whose R² is missing cannot be judged, so it is dropped as well (maskvalues = c(FALSE, NA)); the product leaves R² missing for some pixels that do carry RPI values.
+# Quality control: crop the R² layer to the same cells (same grid, so no resampling) and drop pixels with R² &lt; 0.1. A pixel whose R² is missing could not be judged and would be dropped as well (maskvalues = c(FALSE, NA)), but the full-extent performance raster covers the whole product, so no pixel is in that position; this is asserted where Table S3 is built.
 RSQ.TsavoWest &lt;- crop(RSQ.Layer, TsavoWest.RPI.Crop.Unfiltered)
 stopifnot(compareGeom(RSQ.TsavoWest, TsavoWest.RPI.Crop.Unfiltered))
 TsavoWest.RPI.Crop &lt;- mask(TsavoWest.RPI.Crop.Unfiltered, RSQ.TsavoWest &gt;= RSQ.Threshold.1, maskvalues = c(FALSE, NA))
@@ -1089,7 +1089,7 @@ AET.Conservancies.RPI.Crop.Unfiltered &lt;- mask(crop(RPI, AET.Conservancies, sn
 # Averaging across years for visualization (all pixels in the zone, before quality control)
 AET.Conservancies.RPI.Mean &lt;- mean(AET.Conservancies.RPI.Crop.Unfiltered, na.rm = TRUE)
 
-# Quality control: crop the R² layer to the same cells (same grid, so no resampling) and drop pixels with R² &lt; 0.1. A pixel whose R² is missing cannot be judged, so it is dropped as well (maskvalues = c(FALSE, NA)); the product leaves R² missing for some pixels that do carry RPI values.
+# Quality control: crop the R² layer to the same cells (same grid, so no resampling) and drop pixels with R² &lt; 0.1. A pixel whose R² is missing could not be judged and would be dropped as well (maskvalues = c(FALSE, NA)), but the full-extent performance raster covers the whole product, so no pixel is in that position; this is asserted where Table S3 is built.
 RSQ.AET.Conservancies &lt;- crop(RSQ.Layer, AET.Conservancies.RPI.Crop.Unfiltered)
 stopifnot(compareGeom(RSQ.AET.Conservancies, AET.Conservancies.RPI.Crop.Unfiltered))
 AET.Conservancies.RPI.Crop &lt;- mask(AET.Conservancies.RPI.Crop.Unfiltered, RSQ.AET.Conservancies &gt;= RSQ.Threshold.1, maskvalues = c(FALSE, NA))
@@ -1115,7 +1115,7 @@ AET.Buffers.RPI.Crop.Unfiltered &lt;- mask(crop(RPI, AET.Buffers, snap = &quot;o
 # Averaging across years for visualization (all pixels in the zone, before quality control)
 AET.Buffers.RPI.Mean &lt;- mean(AET.Buffers.RPI.Crop.Unfiltered, na.rm = TRUE)
 
-# Quality control: crop the R² layer to the same cells (same grid, so no resampling) and drop pixels with R² &lt; 0.1. A pixel whose R² is missing cannot be judged, so it is dropped as well (maskvalues = c(FALSE, NA)); the product leaves R² missing for some pixels that do carry RPI values.
+# Quality control: crop the R² layer to the same cells (same grid, so no resampling) and drop pixels with R² &lt; 0.1. A pixel whose R² is missing could not be judged and would be dropped as well (maskvalues = c(FALSE, NA)), but the full-extent performance raster covers the whole product, so no pixel is in that position; this is asserted where Table S3 is built.
 RSQ.AET.Buffers &lt;- crop(RSQ.Layer, AET.Buffers.RPI.Crop.Unfiltered)
 stopifnot(compareGeom(RSQ.AET.Buffers, AET.Buffers.RPI.Crop.Unfiltered))
 AET.Buffers.RPI.Crop &lt;- mask(AET.Buffers.RPI.Crop.Unfiltered, RSQ.AET.Buffers &gt;= RSQ.Threshold.1, maskvalues = c(FALSE, NA))
@@ -1141,7 +1141,7 @@ Tsavo.Ranches.RPI.Crop.Unfiltered &lt;- mask(crop(RPI, Tsavo.Ranches, snap = &qu
 # Averaging across years for visualization (all pixels in the zone, before quality control)
 Tsavo.Ranches.RPI.Mean &lt;- mean(Tsavo.Ranches.RPI.Crop.Unfiltered, na.rm = TRUE)
 
-# Quality control: crop the R² layer to the same cells (same grid, so no resampling) and drop pixels with R² &lt; 0.1. A pixel whose R² is missing cannot be judged, so it is dropped as well (maskvalues = c(FALSE, NA)); the product leaves R² missing for some pixels that do carry RPI values.
+# Quality control: crop the R² layer to the same cells (same grid, so no resampling) and drop pixels with R² &lt; 0.1. A pixel whose R² is missing could not be judged and would be dropped as well (maskvalues = c(FALSE, NA)), but the full-extent performance raster covers the whole product, so no pixel is in that position; this is asserted where Table S3 is built.
 RSQ.Tsavo.Ranches &lt;- crop(RSQ.Layer, Tsavo.Ranches.RPI.Crop.Unfiltered)
 stopifnot(compareGeom(RSQ.Tsavo.Ranches, Tsavo.Ranches.RPI.Crop.Unfiltered))
 Tsavo.Ranches.RPI.Crop &lt;- mask(Tsavo.Ranches.RPI.Crop.Unfiltered, RSQ.Tsavo.Ranches &gt;= RSQ.Threshold.1, maskvalues = c(FALSE, NA))
@@ -1167,7 +1167,7 @@ Tsavo.SettledAreas.RPI.Crop.Unfiltered &lt;- mask(crop(RPI, Tsavo.SettledAreas, 
 # Averaging across years for visualization (all pixels in the zone, before quality control)
 Tsavo.SettledAreas.RPI.Mean &lt;- mean(Tsavo.SettledAreas.RPI.Crop.Unfiltered, na.rm = TRUE)
 
-# Quality control: crop the R² layer to the same cells (same grid, so no resampling) and drop pixels with R² &lt; 0.1. A pixel whose R² is missing cannot be judged, so it is dropped as well (maskvalues = c(FALSE, NA)); the product leaves R² missing for some pixels that do carry RPI values.
+# Quality control: crop the R² layer to the same cells (same grid, so no resampling) and drop pixels with R² &lt; 0.1. A pixel whose R² is missing could not be judged and would be dropped as well (maskvalues = c(FALSE, NA)), but the full-extent performance raster covers the whole product, so no pixel is in that position; this is asserted where Table S3 is built.
 RSQ.Tsavo.SettledAreas &lt;- crop(RSQ.Layer, Tsavo.SettledAreas.RPI.Crop.Unfiltered)
 stopifnot(compareGeom(RSQ.Tsavo.SettledAreas, Tsavo.SettledAreas.RPI.Crop.Unfiltered))
 Tsavo.SettledAreas.RPI.Crop &lt;- mask(Tsavo.SettledAreas.RPI.Crop.Unfiltered, RSQ.Tsavo.SettledAreas &gt;= RSQ.Threshold.1, maskvalues = c(FALSE, NA))
@@ -3157,7 +3157,7 @@ Zone.Pixel.Slopes &lt;- bind_rows(
 # Number of pixels with a value in a raster
 count_pixels &lt;- function(r) sum(!is.na(values(r)))
 
-# Number of pixels that the quality control can judge: the product gives both a mean RPI and an R² for them. A few pixels carry an RPI value but no R² value, and they are counted here, and reported below, as pixels the filter removes.
+# Number of pixels the quality control can judge: the product gives both a mean RPI and an R² for them. Used below to assert that this is every pixel the product covers.
 count_assessable &lt;- function(mean_rpi, rsq) sum(!is.na(values(mean_rpi)) &amp; !is.na(values(rsq)))
 
 Pixel.Retention.Table &lt;- tibble(
@@ -3182,9 +3182,9 @@ Pixel.Retention.Table &lt;- tibble(
   )
 )
 
-# Pixels the product covers but leaves without an R² value: quality control cannot judge them, so they are removed with the pixels that fail the threshold
-Pixel.Retention.Table &lt;- Pixel.Retention.Table %&gt;%
-  mutate(Pixels_Without_RSQ = Pixels_Before - c(
+# Check: every pixel the product covers also has an R², so quality control can judge all of them. This holds for the full-extent performance raster (temporal_performance_v2_full.tif) and is asserted rather than assumed, because the cropped raster shipped in earlier versions of the Zenodo record left 409,611 pixels without one.
+stopifnot(
+  Pixel.Retention.Table$Pixels_Before == c(
     count_assessable(Amboseli.RPI.Mean, RSQ.Amboseli),
     count_assessable(AET.Conservancies.RPI.Mean, RSQ.AET.Conservancies),
     count_assessable(AET.Buffers.RPI.Mean, RSQ.AET.Buffers),
@@ -3192,16 +3192,17 @@ Pixel.Retention.Table &lt;- Pixel.Retention.Table %&gt;%
     count_assessable(TsavoWest.RPI.Mean, RSQ.TsavoWest),
     count_assessable(Tsavo.Ranches.RPI.Mean, RSQ.Tsavo.Ranches),
     count_assessable(Tsavo.SettledAreas.RPI.Mean, RSQ.Tsavo.SettledAreas)
-  ), .after = Pixels_Before)
+  )
+)
 
 # Totals for the six focal governance zones (Tsavo Settled Areas are shown for context only) and for all seven zones
 Pixel.Retention.Table &lt;- bind_rows(
   Pixel.Retention.Table,
   Pixel.Retention.Table %&gt;%
     filter(Area != &quot;Tsavo Settled Areas&quot;) %&gt;%
-    summarise(Area = &quot;Six focal zones combined&quot;, Pixels_Before = sum(Pixels_Before), Pixels_Without_RSQ = sum(Pixels_Without_RSQ), Pixels_After = sum(Pixels_After)),
+    summarise(Area = &quot;Six focal zones combined&quot;, Pixels_Before = sum(Pixels_Before), Pixels_After = sum(Pixels_After)),
   Pixel.Retention.Table %&gt;%
-    summarise(Area = &quot;All seven zones combined&quot;, Pixels_Before = sum(Pixels_Before), Pixels_Without_RSQ = sum(Pixels_Without_RSQ), Pixels_After = sum(Pixels_After))
+    summarise(Area = &quot;All seven zones combined&quot;, Pixels_Before = sum(Pixels_Before), Pixels_After = sum(Pixels_After))
 ) %&gt;%
   mutate(
     Pixels_Removed = Pixels_Before - Pixels_After,
@@ -3209,22 +3210,21 @@ Pixel.Retention.Table &lt;- bind_rows(
   )
 
 Pixel.Retention.Table</code></pre>
-<pre><code>## # A tibble: 9 × 6
-##   Area              Pixels_Before Pixels_Without_RSQ Pixels_After Pixels_Removed
-##   &lt;chr&gt;                     &lt;int&gt;              &lt;int&gt;        &lt;int&gt;          &lt;int&gt;
-## 1 Amboseli NP                1241                  0          755            486
-## 2 Amboseli Conserv…         12459                  0        11461            998
-## 3 Amboseli Communi…         11778                  0        11482            296
-## 4 Tsavo East NP             61831                  0        58980           2851
-## 5 Tsavo West NP             31174                  0        29343           1831
-## 6 Tsavo Conservanc…         16869                  0        16075            794
-## 7 Tsavo Settled Ar…          6457                  0         4790           1667
-## 8 Six focal zones …        135352                  0       128096           7256
-## 9 All seven zones …        141809                  0       132886           8923
-## # ℹ 1 more variable: Percent_Retained &lt;dbl&gt;</code></pre>
+<pre><code>## # A tibble: 9 × 5
+##   Area                Pixels_Before Pixels_After Pixels_Removed Percent_Retained
+##   &lt;chr&gt;                       &lt;int&gt;        &lt;int&gt;          &lt;int&gt;            &lt;dbl&gt;
+## 1 Amboseli NP                  1241          755            486             60.8
+## 2 Amboseli Conservan…         12459        11461            998             92  
+## 3 Amboseli Community…         11778        11482            296             97.5
+## 4 Tsavo East NP               61831        58980           2851             95.4
+## 5 Tsavo West NP               31174        29343           1831             94.1
+## 6 Tsavo Conservancie…         16869        16075            794             95.3
+## 7 Tsavo Settled Areas          6457         4790           1667             74.2
+## 8 Six focal zones co…        135352       128096           7256             94.6
+## 9 All seven zones co…        141809       132886           8923             93.7</code></pre>
 <pre class="r"><code># Check: the same counts are obtained from the paired RPI and R² values
 stopifnot(
-  all((Pixel.Retention.Table$Pixels_Before - Pixel.Retention.Table$Pixels_Without_RSQ)[1:7] == as.integer(table(factor(RSQ.Pixel.Values$Area, levels = names(zone_colours))))),
+  all(Pixel.Retention.Table$Pixels_Before[1:7] == as.integer(table(factor(RSQ.Pixel.Values$Area, levels = names(zone_colours))))),
   all(Pixel.Retention.Table$Pixels_After[1:7] == as.integer(table(factor(RPI.Pixel.Means$Area, levels = names(zone_colours)))))
 )
 
@@ -3233,7 +3233,6 @@ Pixel.Retention.Flex &lt;- Pixel.Retention.Table %&gt;%
   rename(
     `Governance zone` = Area,
     `Pixels before filtering` = Pixels_Before,
-    `Pixels without an R² value` = Pixels_Without_RSQ,
     `Pixels retained (R² ≥ 0.1)` = Pixels_After,
     `Pixels removed` = Pixels_Removed,
     `% retained` = Percent_Retained
@@ -3831,7 +3830,7 @@ RPI.Above1.Flex &lt;- RPI.Above1.Table %&gt;%
   flextable_fix()
   # No caption row inside the table: the caption is written in the Supplementary Information itself.
 RPI.Above1.Flex</code></pre>
-<div class="tabwid"><style>.cl-78cb48aa{}.cl-78c4497e{font-family:'Arial';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-78c720cc{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1;background-color:transparent;}.cl-78c720cd{margin:0;text-align:right;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1;background-color:transparent;}.cl-78c73a62{width:2.841in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-78c73a6c{width:1.974in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-78c73a6d{width:1.563in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-78c73a6e{width:1.291in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-78c73a76{width:2.841in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-78c73a77{width:1.974in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-78c73a78{width:1.563in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-78c73a80{width:1.291in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-78c73a81{width:2.841in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-78c73a8a{width:1.974in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-78c73a8b{width:1.563in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-78c73a94{width:1.291in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-78c73a95{width:2.841in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-78c73a96{width:1.974in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-78c73a9e{width:1.563in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-78c73a9f{width:1.291in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-78c73aa0{width:2.841in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-78c73aa8{width:1.974in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-78c73aa9{width:1.563in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-78c73ab2{width:1.291in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-78cb48aa"><thead><tr style="overflow-wrap:break-word;"><th class="cl-78c73a62"><p class="cl-78c720cc"><span class="cl-78c4497e">Governance zone</span></p></th><th class="cl-78c73a6c"><p class="cl-78c720cd"><span class="cl-78c4497e">Pixels retained (R² ≥ 0.1)</span></p></th><th class="cl-78c73a6d"><p class="cl-78c720cd"><span class="cl-78c4497e">Pixels with RPI &gt; 1</span></p></th><th class="cl-78c73a6e"><p class="cl-78c720cd"><span class="cl-78c4497e">% with RPI &gt; 1</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-78c73a76"><p class="cl-78c720cc"><span class="cl-78c4497e">Amboseli NP</span></p></td><td class="cl-78c73a77"><p class="cl-78c720cd"><span class="cl-78c4497e">755</span></p></td><td class="cl-78c73a78"><p class="cl-78c720cd"><span class="cl-78c4497e">51</span></p></td><td class="cl-78c73a80"><p class="cl-78c720cd"><span class="cl-78c4497e">6.8</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-78c73a81"><p class="cl-78c720cc"><span class="cl-78c4497e">Amboseli Conservancies</span></p></td><td class="cl-78c73a8a"><p class="cl-78c720cd"><span class="cl-78c4497e">11,461</span></p></td><td class="cl-78c73a8b"><p class="cl-78c720cd"><span class="cl-78c4497e">139</span></p></td><td class="cl-78c73a94"><p class="cl-78c720cd"><span class="cl-78c4497e">1.2</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-78c73a95"><p class="cl-78c720cc"><span class="cl-78c4497e">Amboseli Community/Group Ranches</span></p></td><td class="cl-78c73a96"><p class="cl-78c720cd"><span class="cl-78c4497e">11,482</span></p></td><td class="cl-78c73a9e"><p class="cl-78c720cd"><span class="cl-78c4497e">31</span></p></td><td class="cl-78c73a9f"><p class="cl-78c720cd"><span class="cl-78c4497e">0.3</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-78c73a81"><p class="cl-78c720cc"><span class="cl-78c4497e">Tsavo East NP</span></p></td><td class="cl-78c73a8a"><p class="cl-78c720cd"><span class="cl-78c4497e">58,980</span></p></td><td class="cl-78c73a8b"><p class="cl-78c720cd"><span class="cl-78c4497e">190</span></p></td><td class="cl-78c73a94"><p class="cl-78c720cd"><span class="cl-78c4497e">0.3</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-78c73a81"><p class="cl-78c720cc"><span class="cl-78c4497e">Tsavo West NP</span></p></td><td class="cl-78c73a8a"><p class="cl-78c720cd"><span class="cl-78c4497e">29,343</span></p></td><td class="cl-78c73a8b"><p class="cl-78c720cd"><span class="cl-78c4497e">301</span></p></td><td class="cl-78c73a94"><p class="cl-78c720cd"><span class="cl-78c4497e">1.0</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-78c73a81"><p class="cl-78c720cc"><span class="cl-78c4497e">Tsavo Conservancies/Ranches</span></p></td><td class="cl-78c73a8a"><p class="cl-78c720cd"><span class="cl-78c4497e">16,075</span></p></td><td class="cl-78c73a8b"><p class="cl-78c720cd"><span class="cl-78c4497e">48</span></p></td><td class="cl-78c73a94"><p class="cl-78c720cd"><span class="cl-78c4497e">0.3</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-78c73aa0"><p class="cl-78c720cc"><span class="cl-78c4497e">Tsavo Settled Areas</span></p></td><td class="cl-78c73aa8"><p class="cl-78c720cd"><span class="cl-78c4497e">4,790</span></p></td><td class="cl-78c73aa9"><p class="cl-78c720cd"><span class="cl-78c4497e">330</span></p></td><td class="cl-78c73ab2"><p class="cl-78c720cd"><span class="cl-78c4497e">6.9</span></p></td></tr></tbody></table></div>
+<div class="tabwid"><style>.cl-af725cf6{}.cl-af5afc0a{font-family:'Arial';font-size:11pt;font-weight:normal;font-style:normal;text-decoration:none;color:rgba(0, 0, 0, 1.00);background-color:transparent;}.cl-af64b16e{margin:0;text-align:left;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1;background-color:transparent;}.cl-af64b18c{margin:0;text-align:right;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);padding-bottom:5pt;padding-top:5pt;padding-left:5pt;padding-right:5pt;line-height: 1;background-color:transparent;}.cl-af651320{width:2.841in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-af651334{width:1.974in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-af651348{width:1.563in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-af651352{width:1.291in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 1.5pt solid rgba(102, 102, 102, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-af65135c{width:2.841in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-af651366{width:1.974in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-af651367{width:1.563in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-af65137a{width:1.291in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-af651384{width:2.841in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-af65138e{width:1.974in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-af651398{width:1.563in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-af6513a2{width:1.291in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-af6513ac{width:2.841in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-af6513b6{width:1.974in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-af6513c0{width:1.563in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-af6513ca{width:1.291in;background-color:transparent;vertical-align: middle;border-bottom: 0 solid rgba(0, 0, 0, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-af6513d4{width:2.841in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-af6513de{width:1.974in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-af6513df{width:1.563in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}.cl-af6513e8{width:1.291in;background-color:transparent;vertical-align: middle;border-bottom: 1.5pt solid rgba(102, 102, 102, 1.00);border-top: 0 solid rgba(0, 0, 0, 1.00);border-left: 0 solid rgba(0, 0, 0, 1.00);border-right: 0 solid rgba(0, 0, 0, 1.00);margin-bottom:0;margin-top:0;margin-left:0;margin-right:0;}</style><table data-quarto-disable-processing="true" class="cl-af725cf6"><thead><tr style="overflow-wrap:break-word;"><th class="cl-af651320"><p class="cl-af64b16e"><span class="cl-af5afc0a">Governance zone</span></p></th><th class="cl-af651334"><p class="cl-af64b18c"><span class="cl-af5afc0a">Pixels retained (R² ≥ 0.1)</span></p></th><th class="cl-af651348"><p class="cl-af64b18c"><span class="cl-af5afc0a">Pixels with RPI &gt; 1</span></p></th><th class="cl-af651352"><p class="cl-af64b18c"><span class="cl-af5afc0a">% with RPI &gt; 1</span></p></th></tr></thead><tbody><tr style="overflow-wrap:break-word;"><td class="cl-af65135c"><p class="cl-af64b16e"><span class="cl-af5afc0a">Amboseli NP</span></p></td><td class="cl-af651366"><p class="cl-af64b18c"><span class="cl-af5afc0a">755</span></p></td><td class="cl-af651367"><p class="cl-af64b18c"><span class="cl-af5afc0a">51</span></p></td><td class="cl-af65137a"><p class="cl-af64b18c"><span class="cl-af5afc0a">6.8</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-af651384"><p class="cl-af64b16e"><span class="cl-af5afc0a">Amboseli Conservancies</span></p></td><td class="cl-af65138e"><p class="cl-af64b18c"><span class="cl-af5afc0a">11,461</span></p></td><td class="cl-af651398"><p class="cl-af64b18c"><span class="cl-af5afc0a">139</span></p></td><td class="cl-af6513a2"><p class="cl-af64b18c"><span class="cl-af5afc0a">1.2</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-af6513ac"><p class="cl-af64b16e"><span class="cl-af5afc0a">Amboseli Community/Group Ranches</span></p></td><td class="cl-af6513b6"><p class="cl-af64b18c"><span class="cl-af5afc0a">11,482</span></p></td><td class="cl-af6513c0"><p class="cl-af64b18c"><span class="cl-af5afc0a">31</span></p></td><td class="cl-af6513ca"><p class="cl-af64b18c"><span class="cl-af5afc0a">0.3</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-af651384"><p class="cl-af64b16e"><span class="cl-af5afc0a">Tsavo East NP</span></p></td><td class="cl-af65138e"><p class="cl-af64b18c"><span class="cl-af5afc0a">58,980</span></p></td><td class="cl-af651398"><p class="cl-af64b18c"><span class="cl-af5afc0a">190</span></p></td><td class="cl-af6513a2"><p class="cl-af64b18c"><span class="cl-af5afc0a">0.3</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-af651384"><p class="cl-af64b16e"><span class="cl-af5afc0a">Tsavo West NP</span></p></td><td class="cl-af65138e"><p class="cl-af64b18c"><span class="cl-af5afc0a">29,343</span></p></td><td class="cl-af651398"><p class="cl-af64b18c"><span class="cl-af5afc0a">301</span></p></td><td class="cl-af6513a2"><p class="cl-af64b18c"><span class="cl-af5afc0a">1.0</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-af651384"><p class="cl-af64b16e"><span class="cl-af5afc0a">Tsavo Conservancies/Ranches</span></p></td><td class="cl-af65138e"><p class="cl-af64b18c"><span class="cl-af5afc0a">16,075</span></p></td><td class="cl-af651398"><p class="cl-af64b18c"><span class="cl-af5afc0a">48</span></p></td><td class="cl-af6513a2"><p class="cl-af64b18c"><span class="cl-af5afc0a">0.3</span></p></td></tr><tr style="overflow-wrap:break-word;"><td class="cl-af6513d4"><p class="cl-af64b16e"><span class="cl-af5afc0a">Tsavo Settled Areas</span></p></td><td class="cl-af6513de"><p class="cl-af64b18c"><span class="cl-af5afc0a">4,790</span></p></td><td class="cl-af6513df"><p class="cl-af64b18c"><span class="cl-af5afc0a">330</span></p></td><td class="cl-af6513e8"><p class="cl-af64b18c"><span class="cl-af5afc0a">6.9</span></p></td></tr></tbody></table></div>
 <pre class="r"><code># Save as Word document, alongside the figures
 save_as_docx(RPI.Above1.Flex, path = here::here(&quot;plots&quot;, &quot;Table_S1_pixels_RPI_above_1.docx&quot;))</code></pre>
 <pre class="r"><code># NUMBERS REPORTED IN THE MANUSCRIPT
@@ -4189,7 +4188,7 @@ knitr::kable(Zone.Overlaps.Before)</code></pre>
 </tr>
 </tbody>
 </table>
-<pre class="r"><code>## Model performance across Kenya (Methods &quot;Model validation and quality control&quot;; Figures S2 and S3)
+<pre class="r"><code>## Model performance across Kenya (Methods &quot;Model performance and quality control&quot;; Figures S2 and S3)
 
 # Summary of the three performance layers over every RPI v2 pixel inside Kenya&#39;s national boundary. (The RPI v2 product only has values for rangeland pixels, so these are the rangeland pixels of Kenya.)
 Kenya.Performance.Summary &lt;- as.data.frame(Temporal.Performance.Kenya, na.rm = TRUE) %&gt;%
@@ -4261,18 +4260,16 @@ cat(&quot;Kenya: pixels with R² &lt; 0.1:&quot;, sum(Kenya.Values.RPI.Rsquare$R
 knitr::kable(Pixel.Retention.Table)</code></pre>
 <table>
 <colgroup>
-<col width="29%" />
-<col width="12%" />
-<col width="17%" />
-<col width="11%" />
-<col width="13%" />
+<col width="35%" />
 <col width="15%" />
+<col width="14%" />
+<col width="16%" />
+<col width="18%" />
 </colgroup>
 <thead>
 <tr class="header">
 <th align="left">Area</th>
 <th align="right">Pixels_Before</th>
-<th align="right">Pixels_Without_RSQ</th>
 <th align="right">Pixels_After</th>
 <th align="right">Pixels_Removed</th>
 <th align="right">Percent_Retained</th>
@@ -4282,7 +4279,6 @@ knitr::kable(Pixel.Retention.Table)</code></pre>
 <tr class="odd">
 <td align="left">Amboseli NP</td>
 <td align="right">1241</td>
-<td align="right">0</td>
 <td align="right">755</td>
 <td align="right">486</td>
 <td align="right">60.8</td>
@@ -4290,7 +4286,6 @@ knitr::kable(Pixel.Retention.Table)</code></pre>
 <tr class="even">
 <td align="left">Amboseli Conservancies</td>
 <td align="right">12459</td>
-<td align="right">0</td>
 <td align="right">11461</td>
 <td align="right">998</td>
 <td align="right">92.0</td>
@@ -4298,7 +4293,6 @@ knitr::kable(Pixel.Retention.Table)</code></pre>
 <tr class="odd">
 <td align="left">Amboseli Community/Group Ranches</td>
 <td align="right">11778</td>
-<td align="right">0</td>
 <td align="right">11482</td>
 <td align="right">296</td>
 <td align="right">97.5</td>
@@ -4306,7 +4300,6 @@ knitr::kable(Pixel.Retention.Table)</code></pre>
 <tr class="even">
 <td align="left">Tsavo East NP</td>
 <td align="right">61831</td>
-<td align="right">0</td>
 <td align="right">58980</td>
 <td align="right">2851</td>
 <td align="right">95.4</td>
@@ -4314,7 +4307,6 @@ knitr::kable(Pixel.Retention.Table)</code></pre>
 <tr class="odd">
 <td align="left">Tsavo West NP</td>
 <td align="right">31174</td>
-<td align="right">0</td>
 <td align="right">29343</td>
 <td align="right">1831</td>
 <td align="right">94.1</td>
@@ -4322,7 +4314,6 @@ knitr::kable(Pixel.Retention.Table)</code></pre>
 <tr class="even">
 <td align="left">Tsavo Conservancies/Ranches</td>
 <td align="right">16869</td>
-<td align="right">0</td>
 <td align="right">16075</td>
 <td align="right">794</td>
 <td align="right">95.3</td>
@@ -4330,7 +4321,6 @@ knitr::kable(Pixel.Retention.Table)</code></pre>
 <tr class="odd">
 <td align="left">Tsavo Settled Areas</td>
 <td align="right">6457</td>
-<td align="right">0</td>
 <td align="right">4790</td>
 <td align="right">1667</td>
 <td align="right">74.2</td>
@@ -4338,7 +4328,6 @@ knitr::kable(Pixel.Retention.Table)</code></pre>
 <tr class="even">
 <td align="left">Six focal zones combined</td>
 <td align="right">135352</td>
-<td align="right">0</td>
 <td align="right">128096</td>
 <td align="right">7256</td>
 <td align="right">94.6</td>
@@ -4346,7 +4335,6 @@ knitr::kable(Pixel.Retention.Table)</code></pre>
 <tr class="odd">
 <td align="left">All seven zones combined</td>
 <td align="right">141809</td>
-<td align="right">0</td>
 <td align="right">132886</td>
 <td align="right">8923</td>
 <td align="right">93.7</td>
